@@ -130,7 +130,9 @@ export async function run(M, cfg) {
     if (raw > 55 && !P.has('hq') && document.visibilityState === 'visible') { if (++slow === 45) { dpr = Math.min(dpr, 1.25); K.simple = true; R.setPixelRatio(dpr); size(); } } else if (slow < 45) slow = Math.max(0, slow - .5);
     requestAnimationFrame(step);
   }
-  preview(); face(); setPlay(true); lab4();
+  B.classList.add('home');
+  try { preview(); } catch (e) { console.warn('webgl', e); $('#msg div').textContent = 'هذا المتصفح ما يدعم عرض المجسمات. حدّث المتصفح، أو افتح الرابط بـ Chrome أو Safari على موبايل ثاني.'; $('#msg button').remove(); $('#msg').classList.add('on'); $('#go').remove(); $('#g3').remove(); return; }
+  face(); setPlay(true); lab4();
   if (P.has('preview')) three();
   window.__ar = { S, K, get mode() { return mode; }, get found() { return found; }, goTo, holder, spin, pin, unpin };
   requestAnimationFrame(step);

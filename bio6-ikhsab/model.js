@@ -32,7 +32,7 @@ export function build(K) {
   const bl = new THREE.Group(), sh = ring(K, cut, { uA0: .80, uA1: 1, dw: 1 }), shn = ring(K, cut.map(c => ({ p: c.p.map(x => x * 1.10), r: .07, c: ['#fff0b8', '#fffbe6'] })), { uA0: .9, ro: 6 }), im = ring(K, inner, { uA0: .85, uA1: 1, dw: 1 }), cav = new THREE.Mesh(K.sl, cellMat({ in: '#7fd4ff', rim: '#d9f5ff', uR: .74, uA0: .10, uA1: .5, uPow: 2.4, uMot: .15 })); cav.renderOrder = 7; bl.add(sh, shn, im, cav); root.add(bl);
   const halo = new THREE.Mesh(K.sl, new THREE.MeshBasicMaterial({ color: '#ffe27a', transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending })); halo.renderOrder = 210; root.add(halo);
   // مواقع النطف الاخرى: موزعة حول البيضة
-  const spots = []; for (let i = 0; i < 18; i++) { const a = [2.35, .62, 5.5, 4.12, 1.35, 4.75, .02, 3.72, 5.95, 1.95, 4.35, 1.0, 5.1, .33, 3.45, 2.62, 4.55, 1.62][i], z = [.25, .45, .3, .5, -.1, .2, .5, -.3, -.25, .55, -.2, .1, .6, -.2, -.2, .6, .62, .4][i]; spots.push(norm([Math.cos(a), Math.sin(a), z])); }
+  const spots = []; for (let i = 0; i < 18; i++) { const a = [2.35, .62, 5.5, 4.12, 1.35, 4.75, .02, 3.72, 5.95, 1.95, 4.35, 1.0, 5.1, .33, 3.45, 2.62, 4.55, 1.62][i], z = [.25, .45, .3, .5, .12, .2, .5, .22, .18, .55, .2, .15, .6, .2, .25, .6, .62, .4][i]; spots.push(norm([Math.cos(a), Math.sin(a), z])); }
   const S = .138, qTo = d => { const v = new V3(...d).negate(); return new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), v); };
   // مراكز الخلايا
   const P4 = [[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([a, b]) => [a * .47, b * .47, .0]);
