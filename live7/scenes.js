@@ -1,7 +1,6 @@
 // الصفحات الحية للفصل السابع: نفس الهندسة تطبع الورقة المنقّطة وتبني اللوحة
 // القياسات بالملم داخل إطار الرسم
 export const PANEL = { w: 182, h: 130 }, PAGE = { w: 210, h: 297, x: 14, y: 100 };   // مكان الإطار على الورقة
-export const MARK = { size: 13, inset: 2.5 };
 const T = Math.PI * 2, pl = (...a) => a, arc = (cx, cy, r, a, b, n = 26) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; });
 const wave = (k) => { const o = []; for (let i = 0; i <= 36; i++) { const t = i / 36; o.push([2.6 * Math.sin(t * Math.PI * 5), k * (13.5 + 15.5 * t)]); } const [x, y] = o[o.length - 1]; return [...o, [x, y + k * 3.4], [x - 2.4, y + k * 0.4], [x, y + k * 3.4], [x + 2.4, y + k * 0.4]]; };
 // رموز الدائرة: x مع اتجاه التيار الاصطلاحي، half نصف الطول، strokes [من، إلى] جزء من طول الرمز
@@ -15,17 +14,29 @@ export const SYM = {
   amp: { half: 8, s: [[arc(0, 0, 8, Math.PI, 0), 0, 1], [arc(0, 0, 8, -Math.PI, 0), 0, 1], [pl([-3.2, 4], [0, -4.4], [3.2, 4]), 0.25, 0.75, 1], [pl([-2, 1.1], [2, 1.1]), 0.45, 0.6, 1]] },   // 1: يبقى عدل مهما دار الرمز
 };
 const X0 = 32, X1 = 150, Y0 = 34, Y1 = 103, C4 = (x0, x1) => [[x1, Y0], [x1, Y1], [x0, Y1], [x0, Y0]];
-const battery = { id: 'V', kind: 'cell', at: [X0, 68.5], a: -T / 4, label: [X0 - 17, 68.5], signs: [[X0 - 9, 59.5], [X0 - 9, 78]] };
+const box = (x0, y0, x1, y1) => [[x0, y1], [x1, y1], [x1, y0], [x0, y0], [x0, y1]];   // يبدأ من الزاوية السفلى اليسرى
+// ترتيب القطع مع التيار الاصطلاحي. الدائرتان بنفس ترتيب كتاب الوزارة: شكل 27 وشكل 32
 export const SCENES = [
-  { id: 'diode', n: 1, marks: 0, title: 'الثنائي البلوري pn', sub: 'الانحياز الأمامي والعكسي', mid: 91, start: [52, Y0], corners: C4(X0, X1), name: [112, 17], pn: [[100, 45], [124, 45]],     // تبدأ من النقطة الحمراء عند K وتمشي مع التيار
-    parts: [{ id: 'K', kind: 'key', at: [61, Y0], a: 0, label: [61, Y0 - 13.5] }, { id: 'D', kind: 'diode', at: [112, Y0], a: 0, label: [112, Y0 - 13.5], pn: [[101, Y0 + 13.5], [123, Y0 + 13.5]] }, { id: 'R', kind: 'res', at: [X1, 68.5], a: T / 4, label: [X1 + 13, 68.5] }, { id: 'A', kind: 'amp', at: [91, Y1], a: T / 2, label: null }, battery] },
-  { id: 'led', n: 2, marks: 4, title: 'الثنائي الباعث للضوء LED', sub: 'من أين يأتي الضوء؟', mid: 72, start: [58, Y0], corners: C4(X0, 141), name: [163, 68], pn: [[160, 46], [160, 92]],                       // شكل صفحة 16: البطارية يسار، الطبقات يمين، والمقاومة جوّه
-    parts: [{ id: 'D', kind: 'led', at: [141, 68.5], a: T / 4, label: null, pn: [[141, 61.5], [141, 75.5]] }, { id: 'R', kind: 'res', at: [86, Y1], a: T / 2, label: [86, Y1 + 11] }, battery] },
+  { id: 'bands', n: 1, model: 'bands', title: 'حزم الطاقة', sub: 'سخّن المادة وشوف الإلكترون يعبر الثغرة', cam: { phi: 1.16, w: 9.6, h: 6.6, y: 2.1, lens: 3.3 }, start: [38, 112],
+    strokes: [{ pts: [[38, 112], [38, 20], [34.5, 26], [38, 20], [41.5, 26]], c: '#0b2559' }, { pts: box(38, 84, 128, 104), c: '#d98310' }, { pts: box(38, 36, 128, 56), c: '#1b6fd8' }] },
+  { id: 'crystal', n: 2, model: 'crystal', title: 'بلورة السليكون والتطعيم', sub: 'ضيف أنتيمون أو بورون وشوف النوع N والنوع P', cam: { phi: 0.72, w: 10.2, h: 6.4, y: 0.5, lens: 4.4 }, start: [91, 77.5],
+    strokes: [[91, 63.5], [115.5, 63.5], [91, 39], [66.5, 63.5], [91, 88]].map(([x, y], i) => ({ pts: arc(x, y, 14, [T / 4, T / 2, T / 4, 0, -T / 4][i], [T / 4, T / 2, T / 4, 0, -T / 4][i] + T, 40), c: i ? '#d98310' : '#7c3aa8' })) },
+  { id: 'diode', n: 3, title: 'الثنائي البلوري pn', sub: 'الانحياز الأمامي والعكسي', mid: 91, start: [52, Y0], corners: C4(X0, X1),     // تبدأ من النقطة الحمراء وتمشي مع التيار
+    parts: [{ id: 'K', kind: 'key', at: [70, Y0], a: 0, label: [70, Y0 - 13.5] }, { id: 'D', kind: 'diode', at: [115, Y0], a: 0, label: [115, Y0 - 13.5], pn: [[103, Y0 + 13.5], [127, Y0 + 13.5]] }, { id: 'A', kind: 'amp', at: [122, Y1], a: T / 2, label: null },
+      { id: 'V', kind: 'cell', at: [72, Y1], a: T / 2, label: [72, Y1 - 15], signs: [[58.5, Y1 - 8.5], [85.5, Y1 - 8.5]] }, { id: 'R', kind: 'res', at: [X0, 68.5], a: -T / 4, label: [X0 - 13, 68.5] }],
+    tags: { K: [70, 19], A: [122, 121], R: [50, 68.5], V: [72, 86], D: [115, 17], P: [103, 46], N: [127, 46], a: [52, 92], b: [92, 92] } },
+  { id: 'led', n: 4, title: 'الثنائي الباعث للضوء LED', sub: 'من أين يأتي الضوء؟', mid: 105, start: [134, Y0], corners: C4(148, 56),
+    parts: [{ id: 'R', kind: 'res', at: [103, Y0], a: T / 2, label: [103, Y0 + 11] }, { id: 'D', kind: 'led', at: [56, 68.5], a: T / 4, label: null, pn: [[49, 61.5], [63, 75.5]] },
+      { id: 'V', kind: 'cell', at: [148, 68.5], a: -T / 4, label: [163, 68.5], signs: [[138.5, 59.5], [138.5, 78]] }],
+    tags: { R: [106, 48], V: [125, 68.5], D: [33, 68.5], P: [70, 50], N: [70, 88], a: [162, 56], b: [162, 82], ray: [82, 69] } },
+  { id: 'transistor', n: 5, model: 'transistor', title: 'الترانزستور', sub: 'الباعث والقاعدة والجامع من الداخل', cam: { phi: 0.98, w: 10.4, h: 5.2, y: 0.9, lens: 3.4 }, start: [14, 72],
+    strokes: [{ pts: [[14, 72], [32, 72]], c: '#5b6b86' }, { pts: [[32, 72], [32, 50], [150, 50], [150, 94], [32, 94], [32, 72]], c: '#1b6fd8' }, { pts: [[79, 50], [79, 94]], c: '#d98310' }, { pts: [[91, 94], [91, 50]], c: '#d98310' }, { pts: [[85, 50], [85, 30]], c: '#5b6b86' }, { pts: [[150, 72], [168, 72]], c: '#5b6b86' }] },
 ];
 export const byId = (id) => SCENES.find((s) => s.id === id);
 
 /* المسار الكامل للإصبع: أسلاك ورموز بالترتيب، s بالملم من البداية */
 export function pathOf(S) {
+  if (S.strokes) { let len = 0; const items = S.strokes.map(({ pts, c }) => { let l = 0; for (let i = 1; i < pts.length; i++) l += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return { wire: true, pts, c, s0: len, s1: len += l }; }); return { items, len }; }
   const items = []; let at = S.start, len = 0, ci = 0; const R = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
   const wire = (pts) => { const P = [at, ...pts]; let l = 0; for (let i = 1; i < P.length; i++) l += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (l > 0.01) items.push({ wire: true, pts: P, s0: len, s1: len += l }); at = P[P.length - 1]; };
   for (const p of S.parts) {

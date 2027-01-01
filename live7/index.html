@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>الملزمة الحيّة، الفصل السابع</title>
-<meta name="claude:search" content="ملزمة فيزياء حيّة للسادس العلمي، الفصل السابع إلكترونيات الحالة الصلبة: الطالب يمرّر إصبعه على دائرة منقّطة، فتنفتح الصفحة وتطلع لوحة ثلاثية الأبعاد بيها بطارية ومفتاح ومقاومة وأميتر وثنائي بلوري أو ثنائي باعث للضوء، ويتحكم بالانحياز والفولطية، ثم يركب إلكترون ويدخل السلك والملتقى pn. Living AR physics booklet.">
+<title>الصفحات الحية، الفصل السابع</title>
+<meta name="description" content="صفحات حية لفيزياء السادس العلمي، إلكترونيات الحالة الصلبة: حزم الطاقة، البلورة والتطعيم، الثنائي البلوري، الثنائي الباعث للضوء، والترانزستور.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0B2559">
 <link rel="stylesheet" href="../fonts/cairo.css"><link rel="stylesheet" href="../fonts/plex.css">
@@ -19,24 +19,23 @@ button{font-weight:700;font-size:15px;color:inherit;background:var(--card);borde
 </style>
 </head>
 <body>
-<canvas id="cam" hidden></canvas><canvas id="gl" aria-label="الصفحة الحية"></canvas>
+<video id="cam" hidden muted playsinline></video><canvas id="gl" aria-label="الصفحة الحية"></canvas>
 
 <style>
 #top{position:fixed;inset:8px 10px auto;z-index:3;background:rgba(9,25,57,.93);border-radius:16px;padding:7px 14px 9px;text-align:center;pointer-events:none;box-shadow:0 4px 18px rgba(4,10,25,.35)}
 #top b{display:block;font-weight:800;font-size:17px;line-height:1.4}#top span{display:block;color:#ffd877;font-weight:700;font-size:14px;line-height:1.45;font-family:Cairo;min-height:20px}
-#tags{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}#tags i{position:absolute;transform:translate(-50%,-50%);font:700 12.5px/1.6 Cairo;background:rgba(255,255,255,.94);color:#0b1f45;border-radius:7px;padding:0 7px;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.3);direction:ltr}#tags .r{direction:rtl}#tags .off{display:none}#tags .d{background:#0b1f45;color:#fff}#tags .P{background:#6a3fd6;color:#fff}#tags .N{background:#178a4c;color:#fff}#tags .big{font-size:19px;padding:0 12px}
+#tags{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}#tags i{position:absolute;transform:translate(-50%,-50%);font:700 12.5px/1.6 Cairo;background:rgba(255,255,255,.94);color:#0b1f45;border-radius:7px;padding:0 7px;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.3);direction:ltr}#tags .r{direction:rtl}#tags .off{display:none}#tags .d{background:#0b1f45;color:#fff}#tags .P{background:#f59a14;color:#0b1f45}#tags .N{background:#1b6fd8;color:#fff}#tags .big{font-size:19px;padding:0 12px}
 #map{position:fixed;z-index:3;top:86px;right:12px;width:112px;height:76px;background:rgba(9,25,57,.85);border-radius:12px;padding:6px}
 #flash{position:fixed;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none}
-#frame{position:fixed;z-index:2;inset:16vh 7vw auto;aspect-ratio:182/130;border:3px dashed rgba(255,255,255,.85);border-radius:16px;pointer-events:none}
 #toast{position:fixed;z-index:9;inset:auto 16px 45%;margin:auto;max-width:420px;background:#0b1f45;border:1px solid var(--amber);border-radius:14px;padding:12px 16px;text-align:center;font-weight:600}
 </style>
 <header id="top"><b id="ttl"></b><span id="hint" aria-live="polite"></span></header>
-<div id="tags" aria-hidden="true"></div><svg id="map" viewBox="0 0 182 124" hidden></svg><div id="frame" hidden></div><div id="flash"></div><div id="toast" role="status" hidden></div>
+<div id="tags" aria-hidden="true"></div><svg id="map" viewBox="0 0 182 124" hidden></svg><div id="flash"></div><div id="toast" role="status" hidden></div>
 
 <style>
 #panel{position:fixed;inset:auto 0 0;margin:auto;max-width:620px;z-index:4;background:var(--navy);border-radius:20px 20px 0 0;box-shadow:0 -6px 26px rgba(4,10,25,.45)}
 #panel>div{padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:grid;gap:9px}
-#pLive,#pRide{max-height:51vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}body.ar #pLive{max-height:43vh}
+#pLive,#pRide{max-height:51vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 .row{display:flex;gap:8px}.row>*{flex:1}
 #bar{height:9px;border-radius:5px;background:var(--card);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--amber);border-radius:5px}
 #cards{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#cards div{background:var(--card);border-radius:11px;padding:5px 3px 6px;text-align:center}#cards span{display:block;font-size:12.5px;color:var(--soft);line-height:1.35}#cards .num{color:#ffdf8a;font-weight:800;font-size:15px;line-height:1.5}#cards small{display:block;font-size:11.5px;color:#ffb9a8;line-height:1.3}
@@ -48,18 +47,17 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px
 @media (min-width:900px) and (orientation:landscape){#panel{inset:auto 20px 20px auto;width:420px;border-radius:20px}#pLive,#pRide{max-height:80vh}}
 </style>
 <section id="panel" aria-label="التحكم">
-  <div id="pTrace"><div id="bar"><i></i></div><div class="row"><button id="bDraw">ارسمها لي</button><button id="bClear">امسح</button><button class="bMenu">كل الصفحات</button></div></div>
-  <div id="pLive" hidden><div id="cards"></div><svg id="graph" direction="ltr"></svg><button class="gold" id="bRide">اركب إلكترون وادخل السلك</button><div id="ctl"></div><div class="row"><button id="bLens">افتح الملتقى pn</button><button id="bFlip">اقلب البطارية</button></div><div class="row"><button id="bBack">ارسم من جديد</button><button id="bFreeze" hidden>ثبّت الصورة</button><button class="bMenu">كل الصفحات</button></div></div>
+  <div id="pTrace"><div id="bar"><i></i></div><div class="row"><button id="bDraw" class="gold">ارسمها لي</button><button id="bClear">امسح</button></div><div class="row"><button class="bCam">على طاولتي بالكاميرا</button><button class="bMenu">كل الصفحات</button></div></div>
+  <div id="pLive" hidden><div id="cards"></div><svg id="graph" direction="ltr"></svg><button class="gold" id="bRide">اركب إلكترون وادخل السلك</button><div id="ctl"></div><div class="row" id="pair"><button id="bLens">افتح الملتقى pn</button><button id="bFlip">اقلب البطارية</button></div><div class="row"><button id="bBack">ارسم من جديد</button><button class="bMenu">كل الصفحات</button></div><button class="bCam">على طاولتي بالكاميرا</button></div>
   <div id="pRide" hidden><button class="gold" id="bExit">ارجع إلى التجربة</button><div id="ctl2"></div><button id="bAgain">اركب من جديد</button></div>
 </section>
 
 <style>
-#start,#menu{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(rgba(8,23,51,.1) 0,rgba(8,23,51,.55) 38%,#081733 66%);padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
-#start>div{width:100%;max-width:460px;margin:0 auto;display:grid;gap:10px;text-align:center}#start small{font-size:14px;color:var(--soft)}#start h1{font-weight:800;font-size:clamp(34px,10vw,46px);line-height:1.2}#start h2{font-size:18px;color:#ffd877;font-weight:700;margin-bottom:6px}#start footer{color:var(--soft);font-size:14px;margin-top:4px}
-#menu{background:#081733;justify-content:flex-start;gap:14px;overflow:auto}#menu header{display:flex;align-items:center;gap:10px}#menu h2{flex:1;font-size:21px;font-weight:800}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:620px;width:100%;margin:auto;margin-top:0}#list button{padding:0 0 10px;overflow:hidden;text-align:center}#list img{width:100%;aspect-ratio:1/1.02;object-fit:cover;object-position:top;display:block;margin-bottom:8px}#list span{display:block;font:400 14px/1.4 Plex,"IBM Plex Sans Arabic";color:var(--soft)}
+#menu,#load{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}#load{background:#081733;align-items:center;justify-content:center;gap:12px;z-index:6;font:700 18px Cairo}#load i{width:42px;height:42px;border-radius:50%;border:5px solid #25427a;border-top-color:var(--amber);animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+#menu{background:#081733;justify-content:flex-start;gap:14px;overflow:auto}#menu header{display:flex;align-items:center;gap:10px}#menu h2{flex:1;font-size:21px;font-weight:800}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:620px;width:100%;margin:auto;margin-top:0}#list button{padding:0 0 10px;overflow:hidden;text-align:center;display:flex;flex-direction:column;justify-content:flex-start}#list img{width:100%;aspect-ratio:1/1.02;object-fit:cover;object-position:top;display:block;margin-bottom:8px}#menu footer{text-align:center;color:var(--soft);font-size:14px}#cards .num.ar{font-size:14px;direction:rtl}#cards b span{font:inherit!important;color:inherit!important}#cards sub{font-size:.7em}#pTrace .gold{width:auto;min-height:44px}#list span{display:block;font:400 14px/1.4 Plex,"IBM Plex Sans Arabic";color:var(--soft)}
 </style>
-<section id="start"><div><small>الفيزياء للسادس العلمي، الفصل السابع</small><h1>مرّر إصبعك وتشتغل</h1><h2 id="stl"></h2><button class="gold" id="goCam">بالكاميرا فوق الملزمة</button><button id="goTouch">باللمس على الشاشة</button><button class="bMenu">كل الصفحات</button><footer>الأستاذ جاسم الزبيدي<br>© تصميم أثر أكاديمي</footer></div></section>
-<section id="menu" hidden><header><h2>الصفحات الحيّة</h2><button id="bHome">البداية</button><button id="mX">رجوع</button></header><div id="list"></div></section>
+<section id="load"><i></i><span>الصفحة تنفتح</span></section>
+<section id="menu" hidden><header><h2>الصفحات الحيّة، الفصل السابع</h2><button id="mX">رجوع</button></header><div id="list"></div><footer>الأستاذ جاسم الزبيدي<br>© تصميم أثر أكاديمي</footer></section>
 <script type="module" src="app.js"></script>
 </body>
 </html>
