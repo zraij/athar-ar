@@ -125,8 +125,10 @@ function loop(ms) {
   if (phase === 'ride') { ride.tick(dt, st, innerWidth, innerHeight); if ($('flash').style.transition === 'none' || !$('flash').style.transition) $('flash').style.opacity = clamp(ride.flash * 0.6); mapDot(); if ((hudT += dt) > 0.12) { hudT = 0; say(...ride.text(st)); } $('tags').replaceChildren(); return; }
   G.tick(dt, { ...st, tracing: phase === 'trace' }); tags(); if ((hudT += dt) > 0.12) { hudT = 0; say(S.title, room.waiting ? 'وجّه الهاتف على الطاولة حتى تنزل الصفحة عليها' : phase === 'trace' ? (tr < 4 ? 'مرّر إصبعك من النقطة الحمراء على الخط المنقّط' : 'كمّل على الخط المنقّط، وامشِ ويا النقطة المضوية') : phase === 'open' ? 'الصفحة تنفتح' : ui ? ui.hint(st, G.lens, G.model) : hint()); }
 }
+// متصفح بدون WebGL: تبقى الصفحة صورة ووياها السبب
+function flat() { $('load').hidden = true; $('panel').hidden = $('top').hidden = cv.hidden = true; const s = byId(location.hash.slice(1)) || SCENES[0], i = new Image(); i.id = 'flat'; i.src = `pages/${s.id}.jpg`; i.alt = s.title; document.body.append(i); toast('هذا المتصفح ما يدعم المجسمات، فتظهر الصفحة صورة بس. افتح الباركود بكروم أو سفاري.'); }
 async function boot() {
-  await Promise.all(['800 60px Cairo', '700 40px Cairo'].map((f) => document.fonts.load(f, 'أثر mA').catch(() => 0))); G = new Stage(cv); room = new Room($('cam')); calc(); addEventListener('resize', fit); new ResizeObserver(rooms).observe($('panel')); G.size(innerWidth, innerHeight); requestAnimationFrame(loop);
+  await Promise.all(['800 60px Cairo', '700 40px Cairo'].map((f) => document.fonts.load(f, 'أثر mA').catch(() => 0))); try { G = new Stage(cv); } catch (e) { console.error(e); return flat(); } room = new Room($('cam')); calc(); addEventListener('resize', fit); new ResizeObserver(rooms).observe($('panel')); G.size(innerWidth, innerHeight); requestAnimationFrame(loop);
   const has = byId(location.hash.slice(1)); if (has) await open(has.id); else { $('load').hidden = true; menu(true); }
   addEventListener('hashchange', () => { const q = byId(location.hash.slice(1)); if (q && q !== S) { menu(false); lens(false); open(q.id); } }); window.live = { G, THREE, st: () => st, set, controls, ink, go, tap, lens, board, leave, open, camera, ride: () => ride, room, phase: () => phase, skip() { if (seq) seq.t = 20; } };
 }
